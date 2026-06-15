@@ -1,0 +1,729 @@
+/* Import Modern Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* Reset and Variables */
+:root {
+  --bg-dark: #0a0a0a;
+  --bg-surface: #141414;
+  --bg-surface-hover: #1e1e1e;
+  --bg-player: rgba(20, 20, 20, 0.85);
+  
+  /* Linux Mint Color Palette */
+  --mint: #87cf3e;
+  --mint-bright: #9ee356;
+  --mint-dim: #6ab025;
+  --mint-glow: rgba(135, 207, 62, 0.25);
+  --mint-shadow: rgba(135, 207, 62, 0.1);
+  
+  --text-primary: #ffffff;
+  --text-secondary: #aaaaaa;
+  --text-muted: #666666;
+  --border-color: rgba(255, 255, 255, 0.05);
+  --border-hover: rgba(135, 207, 62, 0.2);
+  --transition-speed: 0.3s;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  padding-bottom: 120px; /* Space for persistent bottom player */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mint-dim);
+}
+
+/* Header styling */
+header {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(180deg, rgba(135, 207, 62, 0.05) 0%, rgba(0,0,0,0) 100%);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.logo-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.logo-flower {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 0 8px var(--mint-glow));
+}
+
+h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #ffffff 40%, var(--mint-bright) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Main Container */
+main {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 20px;
+  flex-grow: 1;
+}
+
+/* Track Cards Grid */
+.tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* Card Styling */
+.track-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.track-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--mint);
+  transform: scaleX(0);
+  transition: transform var(--transition-speed) ease;
+  transform-origin: left;
+}
+
+.track-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-hover);
+  background-color: var(--bg-surface-hover);
+  box-shadow: 0 8px 30px rgba(135, 207, 62, 0.08);
+}
+
+.track-card.active {
+  border-color: var(--mint-dim);
+  box-shadow: 0 8px 30px var(--mint-shadow);
+}
+
+.track-card.active::before {
+  transform: scaleX(1);
+}
+
+/* Icon / SVG Area inside Cards */
+.card-icon-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  height: 80px;
+  position: relative;
+}
+
+.star-svg {
+  width: 80px;
+  height: 80px;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.05));
+  transition: filter var(--transition-speed) ease;
+}
+
+.star-type-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 4px 8px;
+  border-radius: 20px;
+  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.track-card:hover .star-type-badge {
+  color: #fff;
+  background-color: rgba(135, 207, 62, 0.15);
+  border-color: rgba(135, 207, 62, 0.2);
+}
+
+/* Card details */
+.card-details {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.companion-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.companion-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.track-duration {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: auto;
+}
+
+/* Play button on Card */
+.card-play-btn {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--mint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.track-card:hover .card-play-btn,
+.track-card.active .card-play-btn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.card-play-btn:hover {
+  background-color: var(--mint-bright);
+  transform: scale(1.1);
+  box-shadow: 0 0 15px var(--mint);
+}
+
+.card-play-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: #141414;
+  transition: transform var(--transition-speed) ease;
+}
+
+/* Card Play Icon Toggling */
+.card-play-btn .pause-svg {
+  display: none;
+}
+
+.track-card.playing .card-play-btn .play-svg {
+  display: none;
+}
+
+.track-card.playing .card-play-btn .pause-svg {
+  display: block;
+}
+
+.track-card.playing .card-play-btn {
+  background-color: #fff;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.track-card.playing .card-play-btn svg {
+  fill: #141414;
+}
+
+/* STAR CUSTOM STYLE MAPPING */
+.star-theme-main-sequence .star-type-badge { border-color: rgba(255, 210, 20, 0.2); }
+.star-theme-red-giant .star-type-badge { border-color: rgba(255, 60, 0, 0.2); }
+.star-theme-white-dwarf .star-type-badge { border-color: rgba(144, 202, 249, 0.2); }
+.star-theme-neutron-star .star-type-badge { border-color: rgba(0, 229, 255, 0.2); }
+.star-theme-red-dwarf .star-type-badge { border-color: rgba(255, 82, 82, 0.2); }
+.star-theme-brown-dwarf .star-type-badge { border-color: rgba(216, 67, 21, 0.2); }
+
+/* Bottom Audio Player Panel */
+.bottom-player-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-player);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-color);
+  padding: 16px 24px;
+  z-index: 100;
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bottom-player-panel.show {
+  transform: translateY(0);
+}
+
+.player-main-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Active track metadata info (left) */
+.active-track-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 30%;
+  min-width: 200px;
+}
+
+.active-star-wrapper {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.active-star-wrapper .star-svg {
+  width: 44px;
+  height: 44px;
+}
+
+.active-track-details {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.active-track-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.active-track-subtitle {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Audio Player control buttons (center) */
+.player-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: center;
+}
+
+.control-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.control-btn:hover {
+  color: #fff;
+}
+
+.secondary-control-btn {
+  width: 36px;
+  height: 36px;
+}
+
+.secondary-control-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.main-play-btn {
+  width: 48px;
+  height: 48px;
+  background-color: #ffffff;
+  color: #141414;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.main-play-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  margin-left: 2px;
+  transition: transform 0.2s ease;
+}
+
+.main-play-btn:hover {
+  background-color: var(--mint);
+  transform: scale(1.05);
+  box-shadow: 0 0 15px var(--mint-glow);
+}
+
+.main-play-btn:hover svg {
+  fill: #141414;
+}
+
+/* Toggling icon in bottom bar */
+.main-play-btn .pause-icon {
+  display: none;
+}
+
+.main-play-btn.playing .play-icon {
+  display: none;
+}
+
+.main-play-btn.playing .pause-icon {
+  display: block;
+  margin-left: 0;
+}
+
+.main-play-btn.playing {
+  background-color: var(--mint);
+}
+
+/* Right-side panel (modes/volume) */
+.player-extra-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: flex-end;
+  width: 30%;
+  min-width: 220px;
+}
+
+.mode-toggle {
+  color: var(--text-muted);
+}
+
+.mode-toggle.active {
+  color: var(--mint);
+  filter: drop-shadow(0 0 4px var(--mint-glow));
+}
+
+.volume-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.volume-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.volume-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.volume-icon:hover {
+  color: #fff;
+}
+
+/* Custom Ranges/Sliders */
+.slider {
+  -webkit-appearance: none;
+  width: 90px;
+  height: 4px;
+  border-radius: 2px;
+  background: #333333;
+  outline: none;
+  cursor: pointer;
+  transition: background 0.15s ease-in-out;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease-in-out, transform 0.1s ease;
+}
+
+.slider:hover::-webkit-slider-thumb {
+  background: var(--mint);
+  transform: scale(1.2);
+}
+
+/* Scrubber / Progress Area */
+.progress-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.time-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  min-width: 38px;
+  text-align: center;
+}
+
+.progress-bar-container {
+  flex-grow: 1;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  transition: height 0.15s ease;
+}
+
+.progress-bar-container:hover {
+  height: 8px;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--mint-dim) 0%, var(--mint) 100%);
+  border-radius: 3px;
+  position: relative;
+  transition: width 0.05s linear;
+}
+
+/* ==========================================
+   STAR DYNAMIC ANIMATION DEFINITIONS (CSS KEYFRAMES)
+   ========================================== */
+
+/* Active theme shadows */
+.track-card.active.star-theme-main-sequence { border-color: rgba(255, 210, 20, 0.5); }
+.track-card.active.star-theme-red-giant { border-color: rgba(255, 60, 0, 0.5); }
+.track-card.active.star-theme-white-dwarf { border-color: rgba(144, 202, 249, 0.5); }
+.track-card.active.star-theme-neutron-star { border-color: rgba(0, 229, 255, 0.5); }
+.track-card.active.star-theme-red-dwarf { border-color: rgba(255, 82, 82, 0.5); }
+.track-card.active.star-theme-brown-dwarf { border-color: rgba(216, 67, 21, 0.5); }
+
+/* Animation triggers when parent has class .playing */
+
+/* 1. Main Sequence Star */
+.track-card.playing .main-sequence-star .star-core,
+.active-star-wrapper .main-sequence-star.playing .star-core {
+  animation: ms-pulse 3s infinite ease-in-out;
+}
+.track-card.playing .main-sequence-star .star-rays,
+.active-star-wrapper .main-sequence-star.playing .star-rays {
+  animation: spin-slow 24s infinite linear;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ms-pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(255, 210, 20, 0.4)); }
+  50% { transform: scale(1.05); filter: drop-shadow(0 0 12px rgba(255, 210, 20, 0.8)); }
+}
+
+/* 2. Red Giant */
+.track-card.playing .red-giant-star .star-core,
+.active-star-wrapper .red-giant-star.playing .star-core {
+  animation: rg-pulse 4s infinite ease-in-out;
+}
+.track-card.playing .red-giant-star .star-flares,
+.active-star-wrapper .red-giant-star.playing .star-flares {
+  animation: rg-flare 5s infinite ease-in-out;
+  transform-origin: 50% 50%;
+}
+
+@keyframes rg-pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(255, 60, 0, 0.4)); }
+  50% { transform: scale(1.03); filter: drop-shadow(0 0 16px rgba(255, 60, 0, 0.8)); }
+}
+
+@keyframes rg-flare {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.5; }
+  50% { transform: scale(1.08) rotate(15deg); opacity: 0.8; }
+}
+
+/* 3. White Dwarf */
+.track-card.playing .white-dwarf-star .star-core,
+.active-star-wrapper .white-dwarf-star.playing .star-core {
+  animation: wd-glow 2s infinite ease-in-out;
+}
+.track-card.playing .white-dwarf-star .field-line,
+.active-star-wrapper .white-dwarf-star.playing .field-line {
+  animation: spin-slow 8s infinite linear;
+  transform-origin: 50% 50%;
+}
+.track-card.playing .white-dwarf-star .field-line-outer,
+.active-star-wrapper .white-dwarf-star.playing .field-line-outer {
+  animation: spin-slow 16s infinite linear reverse;
+  transform-origin: 50% 50%;
+}
+
+@keyframes wd-glow {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(227, 242, 253, 0.5)); }
+  50% { transform: scale(1.06); filter: drop-shadow(0 0 14px rgba(227, 242, 253, 0.9)); }
+}
+
+/* 4. Neutron Star */
+.track-card.playing .neutron-star .star-core,
+.active-star-wrapper .neutron-star.playing .star-core {
+  animation: ns-core 1.2s infinite ease-in-out;
+}
+.track-card.playing .neutron-star .pulsar-jets,
+.active-star-wrapper .neutron-star.playing .pulsar-jets {
+  animation: ns-beam-wobble 2.5s infinite ease-in-out;
+  transform-origin: 50% 50%;
+}
+
+@keyframes ns-core {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.5)); }
+  50% { transform: scale(1.1); filter: drop-shadow(0 0 16px rgba(0, 229, 255, 0.9)); }
+}
+
+@keyframes ns-beam-wobble {
+  0%, 100% { transform: rotate(-8deg) scaleY(1); }
+  50% { transform: rotate(8deg) scaleY(1.15); }
+}
+
+/* 5. Red Dwarf */
+.track-card.playing .red-dwarf-star .star-core,
+.active-star-wrapper .red-dwarf-star.playing .star-core {
+  animation: rd-pulse 5s infinite ease-in-out;
+}
+
+@keyframes rd-pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(255, 82, 82, 0.3)); }
+  50% { transform: scale(1.05); filter: drop-shadow(0 0 10px rgba(255, 82, 82, 0.7)); }
+}
+
+/* 6. Brown Dwarf */
+.track-card.playing .brown-dwarf-star .star-core,
+.active-star-wrapper .brown-dwarf-star.playing .star-core {
+  animation: bd-pulse 6s infinite ease-in-out;
+}
+.track-card.playing .brown-dwarf-star .star-bands,
+.active-star-wrapper .brown-dwarf-star.playing .star-bands {
+  animation: bd-drift 4s infinite ease-in-out;
+}
+
+@keyframes bd-pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 3px rgba(216, 67, 21, 0.2)); }
+  50% { transform: scale(1.03); filter: drop-shadow(0 0 8px rgba(216, 67, 21, 0.6)); }
+}
+
+@keyframes bd-drift {
+  0%, 100% { transform: translateX(0) scaleY(1); }
+  50% { transform: translateX(-2px) scaleY(1.02); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 160px;
+  }
+  
+  main {
+    padding: 20px 15px;
+  }
+  
+  h1 {
+    font-size: 1.8rem;
+  }
+  
+  .tracks-grid {
+    gap: 16px;
+  }
+  
+  .bottom-player-panel {
+    padding: 12px 16px;
+    gap: 8px;
+  }
+  
+  .player-main-controls {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  .active-track-info {
+    width: 100%;
+    order: 1;
+  }
+  
+  .player-buttons {
+    width: 50%;
+    order: 2;
+    justify-content: flex-start;
+  }
+  
+  .player-extra-controls {
+    width: 50%;
+    order: 3;
+    justify-content: flex-end;
+  }
+}

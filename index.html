@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahabeleri Tanıyalım - Sesli Rehber</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Peygamber Efendimiz'in (s.a.v.) güzide sahabelerini (arkadaşlarını) dinleyerek tanıyın. Altı farklı yıldız teması ve Linux Mint renkleriyle bezenmiş sesli rehber.">
+  <meta name="keywords" content="sahabeler, sahabe hayatları, islam, sesli sahabe dinle, hz ali, hz omer, hz ayse, pwa audio player">
+  <meta name="author" content="Sahabeleri Tanıyalım Team">
+  
+  <!-- PWA Meta Tags -->
+  <meta name="theme-color" content="#87cf3e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sahabeler">
+  
+  <!-- Icons & Manifest -->
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="alternate icon" type="image/png" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header>
+    <div class="logo-container">
+      <!-- Mint flower SVG logo -->
+      <svg class="logo-flower" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="logoPetal1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#a3e35d" />
+            <stop offset="100%" stop-color="#59a51e" />
+          </linearGradient>
+          <linearGradient id="logoPetal2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#87cf3e" />
+            <stop offset="100%" stop-color="#418011" />
+          </linearGradient>
+          <filter id="logoGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          </filter>
+        </defs>
+        <g transform="translate(256, 256)">
+          <g transform="scale(1.1)">
+            <path d="M 0,-30 C 30,-120 90,-120 0,-180 C -90,-120 -30,-120 0,-30 Z" fill="url(#logoPetal2)" transform="rotate(0)" />
+            <path d="M 0,-30 C 30,-120 90,-120 0,-180 C -90,-120 -30,-120 0,-30 Z" fill="url(#logoPetal2)" transform="rotate(45)" />
+            <path d="M 0,-30 C 30,-120 90,-120 0,-180 C -90,-120 -30,-120 0,-30 Z" fill="url(#logoPetal2)" transform="rotate(90)" />
+            <path d="M 0,-30 C 30,-120 90,-120 0,-180 C -90,-120 -30,-120 0,-30 Z" fill="url(#logoPetal2)" transform="rotate(135)" />
+            <path d="M 0,-30 C 30,-120 90,-120 0,-180 C -90,-120 -30,-120 0,-30 Z" fill="url(#logoPetal2)" transform="rotate(180)" />
+            <path d="M 0,-30 C 30,-120 90,-120 0,-180 C -90,-120 -30,-120 0,-30 Z" fill="url(#logoPetal2)" transform="rotate(225)" />
+            <path d="M 0,-30 C 30,-120 90,-120 0,-180 C -90,-120 -30,-120 0,-30 Z" fill="url(#logoPetal2)" transform="rotate(270)" />
+            <path d="M 0,-30 C 30,-120 90,-120 0,-180 C -90,-120 -30,-120 0,-30 Z" fill="url(#logoPetal2)" transform="rotate(315)" />
+          </g>
+          <g transform="scale(0.8) rotate(22.5)">
+            <path d="M 0,-30 C 30,-120 90,-120 0,-180 C -90,-120 -30,-120 0,-30 Z" fill="url(#logoPetal1)" filter="url(#logoGlow)" transform="rotate(0)" />
+            <path d="M 0,-30 C 30,-120 90,-120 0,-180 C -90,-120 -30,-120 0,-30 Z" fill="url(#logoPetal1)" filter="url(#logoGlow)" transform="rotate(45)" />
+            <path d="M 0,-30 C 30,-120 90,-120 0,-180 C -90,-120 -30,-120 0,-30 Z" fill="url(#logoPetal1)" filter="url(#logoGlow)" transform="rotate(90)" />
+            <path d="M 0,-30 C 30,-120 90,-120 0,-180 C -90,-120 -30,-120 0,-30 Z" fill="url(#logoPetal1)" filter="url(#logoGlow)" transform="rotate(135)" />
+            <path d="M 0,-30 C 30,-120 90,-120 0,-180 C -90,-120 -30,-120 0,-30 Z" fill="url(#logoPetal1)" filter="url(#logoGlow)" transform="rotate(180)" />
+            <path d="M 0,-30 C 30,-120 90,-120 0,-180 C -90,-120 -30,-120 0,-30 Z" fill="url(#logoPetal1)" filter="url(#logoGlow)" transform="rotate(225)" />
+            <path d="M 0,-30 C 30,-120 90,-120 0,-180 C -90,-120 -30,-120 0,-30 Z" fill="url(#logoPetal1)" filter="url(#logoGlow)" transform="rotate(270)" />
+            <path d="M 0,-30 C 30,-120 90,-120 0,-180 C -90,-120 -30,-120 0,-30 Z" fill="url(#logoPetal1)" filter="url(#logoGlow)" transform="rotate(315)" />
+          </g>
+          <circle cx="0" cy="0" r="40" fill="#141414" stroke="#87cf3e" stroke-width="5" />
+          <circle cx="0" cy="0" r="22" fill="#87cf3e" filter="url(#logoGlow)" />
+          <circle cx="0" cy="0" r="8" fill="#ffffff" />
+        </g>
+      </svg>
+      <h1 id="app-title">Sahabeleri Tanıyalım</h1>
+    </div>
+    <p class="subtitle">Güzide sahabelerimizin hayatlarını yıldızlar eşliğinde dinleyin.</p>
+  </header>
+
+  <!-- Audio Tracks List -->
+  <main>
+    <div id="track-list" class="tracks-grid">
+      <!-- Tracks dynamically injected by app.js -->
+      <div style="grid-column: 1/-1; text-align: center; color: var(--text-secondary); padding: 40px;">
+        Ses dosyaları yükleniyor...
+      </div>
+    </div>
+  </main>
+
+  <!-- Persistent Bottom Player Panel -->
+  <footer id="bottom-player" class="bottom-player-panel" role="contentinfo">
+    <div class="player-main-controls">
+      <!-- Active Song Details (Left) -->
+      <div class="active-track-info">
+        <div id="current-star-icon" class="active-star-wrapper">
+          <!-- Active star SVG injected here -->
+        </div>
+        <div class="active-track-details">
+          <div id="current-track-title" class="active-track-title">Parça Seçilmedi</div>
+          <div id="current-track-subtitle" class="active-track-subtitle">Listeden bir parça oynatın</div>
+        </div>
+      </div>
+
+      <!-- Playback buttons (Center) -->
+      <div class="player-buttons">
+        <button id="prev-btn" class="control-btn secondary-control-btn" aria-label="Önceki Parça" title="Önceki">
+          <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6L19 18V6z"/></svg>
+        </button>
+        <button id="play-pause-btn" class="control-btn main-play-btn" aria-label="Oynat / Durdur" title="Oynat">
+          <!-- Play Icon -->
+          <svg viewBox="0 0 24 24" class="play-icon"><path d="M8 5v14l11-7z"/></svg>
+          <!-- Pause Icon -->
+          <svg viewBox="0 0 24 24" class="pause-icon"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <button id="next-btn" class="control-btn secondary-control-btn" aria-label="Sonraki Parça" title="Sonraki">
+          <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6z"/></svg>
+        </button>
+      </div>
+
+      <!-- Modes and Volume controls (Right) -->
+      <div class="player-extra-controls">
+        <!-- Sequence / List Play Mode Toggle -->
+        <button id="sequence-toggle" class="control-btn secondary-control-btn mode-toggle active" aria-label="Sıralı Çalma Modu" title="Liste Sırasıyla Çalınıyor">
+          <svg viewBox="0 0 24 24"><path d="M4 10h12v2H4zm0-4h12v2H4zm0 8h8v2H4zm10 0v6l5-3z"/></svg>
+        </button>
+        <!-- Volume Control -->
+        <div class="volume-container">
+          <div id="volume-icon" class="volume-icon" title="Sesi Kapat/Aç">
+            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L9 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+          </div>
+          <input type="range" id="volume-slider" class="slider" min="0" max="1" step="0.05" value="0.7" aria-label="Ses Seviyesi">
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrubber timeline slider -->
+    <div class="progress-area">
+      <span id="current-time" class="time-label">00:00</span>
+      <div id="progress-container" class="progress-bar-container" aria-label="İlerleme Çubuğu">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <span id="duration-time" class="time-label">00:00</span>
+    </div>
+  </footer>
+
+  <!-- Core Javascript Application -->
+  <script src="app.js"></script>
+</body>
+</html>

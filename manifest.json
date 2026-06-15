@@ -1,0 +1,27 @@
+{
+  "name": "Sahabeleri Tanıyalım",
+  "short_name": "Sahabeler",
+  "description": "Peygamber Efendimiz'in (s.a.v.) güzide sahabelerini sesli olarak tanıyın.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#87cf3e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    },
+    {
+      "src": "assets/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
